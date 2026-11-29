@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="用 Three.js 探索旋轉立方體與 40×25 InstancedMesh 的互動實驗室。" />
+    <title>Blender × Three.js 互動實驗室</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="回到首頁">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span><strong>BLENDER × THREE.JS</strong><small>互動實驗室</small></span>
+        </a>
+        <a class="source-link" href="https://www.youtube.com/watch?v=LTSHPjxuwlw" target="_blank" rel="noreferrer">觀看原影片 ↗</a>
+      </header>
+
+      <main class="layout">
+        <section class="intro">
+          <p class="eyebrow">PROGRAMMATIC 3D / 01—02</p>
+          <h1>把程式變成<br /><em>可以旋轉的空間。</em></h1>
+          <p class="lede">從一個立方體開始，再把相同幾何擴展成 1,000 個 instance。拖曳、觸控，親手感受 Three.js 如何在瀏覽器裡建立即時 3D。</p>
+          <div class="chapter-tabs" role="tablist" aria-label="範例切換">
+            <button class="chapter-tab is-active" data-example="cube" role="tab" aria-selected="true"><span>01</span>旋轉立方體</button>
+            <button class="chapter-tab" data-example="grid" role="tab" aria-selected="false"><span>02</span>40 × 25 InstancedMesh</button>
+          </div>
+        </section>
+
+        <section class="stage-card" aria-label="Three.js 互動舞台">
+          <div id="stage" class="stage"><div class="stage-loading">正在建立 3D 場景…</div></div>
+          <div class="stage-overlay stage-top"><span id="scene-label">EXAMPLE 01 / CUBE</span><span id="fps-label">WEBGL · READY</span></div>
+          <div class="stage-overlay stage-bottom"><span id="hint-label">拖曳旋轉視角 · 滾輪縮放</span><span id="count-label">1 個物件</span></div>
+        </section>
+
+        <aside class="control-panel" aria-label="場景控制">
+          <div class="panel-heading"><span>SCENE CONTROLS</span><span class="live-dot">LIVE</span></div>
+          <div class="control-row"><label for="color-picker">主色</label><input id="color-picker" type="color" value="#75e6c4" /></div>
+          <div class="control-row range-row"><label for="speed-range">旋轉速度 <output id="speed-value">1.0×</output></label><input id="speed-range" type="range" min="0" max="2" step="0.1" value="1" /></div>
+          <div class="control-actions"><button id="pause-button" class="action-button" type="button">Ⅱ&nbsp; 暫停</button><button id="reset-button" class="action-button secondary" type="button">↺&nbsp; 重設視角</button></div>
+          <p class="control-note">提示：在舞台上拖曳可以改變相機角度；手機使用雙指縮放。</p>
+        </aside>
+
+        <section class="explanation">
+          <div class="explanation-copy"><p class="eyebrow">WHY IT MATTERS</p><h2 id="example-title">先讓一個立方體跑起來</h2><p id="example-description">Scene 放置物件，Camera 決定觀看角度，Renderer 把結果畫到畫布。這個最小範例不需要任何模型檔，幾何直接由 JavaScript 建立。</p></div>
+          <div class="stats"><div><strong id="stat-objects">01</strong><span>個物件</span></div><div><strong id="stat-geometry">BOX</strong><span>幾何類型</span></div><div><strong id="stat-drawcalls">01</strong><span>繪製呼叫</span></div></div>
+        </section>
+
+        <section class="code-section"><div class="section-heading"><div><p class="eyebrow">SOURCE NOTES</p><h2>完整程式範例</h2></div><span class="version-pill">three 0.187.0 · vite 8.4.0</span></div><div class="code-card"><div class="code-toolbar"><span id="code-title">src/main.js · 旋轉立方體</span><button id="copy-button" type="button">複製程式碼</button></div><pre><code id="code-block"></code></pre></div></section>
+
+        <section class="footnote"><span class="footnote-mark">✦</span><p>這個展示以筆記中的兩份完整範例為基礎，保留 <code>instanceMatrix.needsUpdate = true</code> 等關鍵步驟。<br />本頁沒有使用 CDN、API 金鑰或後端；可直接部署到 GitHub Pages 子路徑。</p></section>
+      </main>
+      <footer><span>BLENDER × THREE.JS / LEARNING LAB</span><a href="https://www.youtube.com/watch?v=LTSHPjxuwlw" target="_blank" rel="noreferrer">來源影片：Blender 與 Three.js 入門 ↗</a></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
